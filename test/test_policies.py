@@ -3,33 +3,27 @@ from bandits.policies import EpsilonGreedy
 
 def test_epsilon_greedy_first_try():
     # arrange
-    arm_stats = [
-        {"reward": 0, "count": 0, "mean": 0.0},
-        {"reward": 0, "count": 0, "mean": 0.0},
-        {"reward": 0, "count": 0, "mean": 0.0},
-        {"reward": 0, "count": 0, "mean": 0.0}
-    ]
-    eg = EpsilonGreedy()
+    eg = EpsilonGreedy(n_arms=4)
     # act
-    choice = eg.choose(arm_stats)
+    choice = eg.choose()
     # assert
-    assert choice in list(range(len(arm_stats)))
+    assert choice in list(range(4))
 
 
 def test_epsilon_greedy():
     # arrange
-    arm_stats = [
+    eg = EpsilonGreedy(0)
+    eg.state = [
         {"reward": 0, "count": 0, "mean": 0.0},
         {"reward": 5, "count": 10, "mean": 0.5},
         {"reward": 0, "count": 0, "mean": 0.0},
         {"reward": 0, "count": 0, "mean": 0.0}
     ]
-    eg = EpsilonGreedy(0)
     # act
-    choice = eg.choose(arm_stats)
+    choice = eg.choose()
     # assert
     assert choice == 1
 
 def test_epsilon_greedy_wrong_epsilon():
     with pytest.raises(ValueError):
-        arm = EpsilonGreedy(1.1)
+        arm = EpsilonGreedy(n_arms=10, epsilon=1.1)

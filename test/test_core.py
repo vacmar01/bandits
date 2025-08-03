@@ -10,10 +10,10 @@ def test_bandits():
         BernoulliArm(0.1)
     ]
 
-    policy = EpsilonGreedy(1)
+    policy = EpsilonGreedy(n_arms=len(arms), epsilon=1)
 
     history = Bandit(arms, policy)
 
     history.run(1000)
 
-    assert sum(history.rewards()) > 100
+    assert history.reward > 100, f"reward is: {history.reward}"
