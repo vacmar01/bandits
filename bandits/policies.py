@@ -35,3 +35,22 @@ class EpsilonGreedy:
             arm_reward = self.state[arm_idx]["reward"] + reward
             arm_mean = arm_reward / count
             self.state[arm_idx] = {"count": count, "reward": arm_reward, "mean": arm_mean}
+
+class ThompsonSampling(Policy):
+    def __init__(self, n_arms):
+        self.n_arms = n_arms
+        self.state = [(1,1)]*n_arms
+        
+    def choose(self):
+            samples = [random.betavariate(alpha, beta) for alpha, beta in self.state]
+            best_idx = -1
+            best_score = -1
+            for i, sample in enumerate(samples):
+                if sample > best_score:
+                    best_score = sample
+                    best_idx = i
+            return best_idx
+
+    def update(self, arm_idx, reward):
+        alpha, beta = self.state[arm_idx]
+        self.state[arm_idx] = (alpha + reward, beta + (1 - reward))
