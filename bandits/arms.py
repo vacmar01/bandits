@@ -1,8 +1,11 @@
-import random 
+import random
+from abc import ABC, abstractmethod
 
-class Arm:
+
+class Arm(ABC):
+    @abstractmethod
     def pull(self):
-        raise NotImplementedError
+        pass
 
 class BernoulliArm(Arm):
     def __init__(self, p: float):
